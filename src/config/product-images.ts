@@ -5,7 +5,7 @@
  * pixel `width`/`height` below (used for the aspect ratio, so the photo is never distorted).
  */
 
-export type ProductView = "hero" | "range" | "original" | "mango" | "citrus" | "coffee" | "mint";
+export type ProductView = "hero" | "philosophy" | "range" | "original" | "mango" | "citrus" | "coffee" | "mint";
 
 export type ProductImageConfig = {
   src: string | null;
@@ -15,6 +15,7 @@ export type ProductImageConfig = {
 
 export const productImages: Record<ProductView, ProductImageConfig> = {
   hero: { src: null, width: 1600, height: 2000 },
+  philosophy: { src: "/images/product/philosophy.webp", width: 1199, height: 1312 },
   range: { src: "/images/product/range.webp", width: 1140, height: 1380 },
   original: { src: "/images/product/original.webp", width: 1140, height: 1380 },
   mango: { src: "/images/product/mango.webp", width: 1140, height: 1380 },

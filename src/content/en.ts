@@ -206,6 +206,7 @@ export const en = {
 
   story: {
     headline: "From the Richness of Ginger to a Delightful Chewy Experience.",
+    philosophyImageAlt: "Illustration of the Jawa Ginger Chews Coffee Flavour box with ginger, coffee beans, leaves and chewy candy cubes",
     intro: "A story of warmth, texture and the spice heritage that inspires every chew.",
     preview: {
       headline: "Bringing the Taste of Ginger to the World.",

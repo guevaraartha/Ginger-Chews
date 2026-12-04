@@ -14,7 +14,6 @@ import { StoryLayer } from "./StoryLayer";
 import { StoryScroll } from "./StoryScroll";
 import { StoryToContact } from "./StoryToContact";
 
-const coffee = en.gallery.views.find((v) => v.id === "coffee");
 
 /**
  * #story (spec §4.4): beige + paper. Headline + intro, then the sticky story (lg+) or stacked
@@ -27,9 +26,9 @@ export function StoryChapter() {
     <SceneGingerExperience key="experience" Layer={StoryLayer} />,
     <SceneProductPhilosophy key="philosophy" Layer={StoryLayer}>
       <ProductImage
-        view="coffee"
-        alt={coffee?.alt ?? en.common.productImageAlt}
-        sizes="(min-width: 1024px) 240px, 40vw"
+        view="philosophy"
+        alt={en.story.philosophyImageAlt}
+        sizes="(min-width: 1024px) 420px, 80vw"
         className="w-full"
       />
     </SceneProductPhilosophy>,

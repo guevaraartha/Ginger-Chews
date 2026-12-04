@@ -87,7 +87,7 @@ export function SceneProductPhilosophy({ className, Layer = PlainLayer, children
       </Layer>
       {children ? (
         <Layer depth="near" className={CENTER}>
-          <div className="w-[40%]">{children}</div>
+          <div className="w-[78%]">{children}</div>
         </Layer>
       ) : null}
     </div>
