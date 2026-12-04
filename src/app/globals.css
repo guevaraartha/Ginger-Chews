@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+/*
+ * Jawa Ginger Chews design tokens (docs/design-spec.md §2).
+ * Palette: ONLY the six colours below. Tints via opacity modifiers (bg-beige/40, text-charcoal/75).
+ */
+
+/* next/font sets --font-cormorant and --font-manrope on <html> (layout.tsx) */
+@theme inline {
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-cream: #f4ebdd;
+  --color-ginger: #9a6037;
+  --color-forest: #344b35;
+  --color-beige: #dcc7a5;
+  --color-charcoal: #292820;
+  --color-white: #ffffff;
+  /* Client hero photo backdrop (sampled from public/images/hero/hero-scene.jpg). Hero only. */
+  --color-sage: #a0b89c;
+
+  /* Type scale: size + line-height + tracking + weight in one utility (text-display etc.) */
+  --text-display: clamp(2.5rem, 1.4rem + 5.1vw, 6rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.015em;
+  --text-display--font-weight: 500;
+
+  --text-h2: clamp(2.25rem, 1.45rem + 3.2vw, 4.25rem);
+  --text-h2--line-height: 1.04;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h2--font-weight: 500;
+
+  --text-h3: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: 0em;
+  --text-h3--font-weight: 600;
+
+  --text-marquee: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  --text-marquee--line-height: 1;
+  --text-marquee--font-weight: 500;
+
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.6;
+  --text-lead--font-weight: 400;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+  --text-body--font-weight: 400;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-small--font-weight: 500;
+
+  --text-button: 0.9375rem;
+  --text-button--line-height: 1;
+  --text-button--letter-spacing: 0.01em;
+  --text-button--font-weight: 600;
+
+  --text-nav: 0.9375rem;
+  --text-nav--line-height: 1;
+  --text-nav--font-weight: 500;
+
+  /* Layout */
+  --container-measure: 36rem; /* 576px: lead/body max width */
+  --container-narrow: 44rem; /* 704px: h2 max width when not in a grid */
+
+  /* Radii (buttons, pills, dots = rounded-full) */
+  --radius-chip: 0.375rem;
+  --radius-field: 0.75rem;
+  --radius-card: 1.5rem;
+  --radius-panel: 2rem;
+
+  /* The ONLY two shadows */
+  --shadow-soft: 0 1px 2px rgb(41 40 32 / 0.04), 0 8px 24px -12px rgb(41 40 32 / 0.18);
+  --shadow-lift: 0 30px 60px -30px rgb(41 40 32 / 0.35);
+
+  /* Motion */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+@layer base {
+  /* Navbar height (spec §3.1): 64px below lg, 72px from lg. Single source for CSS + scrollToSection(). */
+  :root {
+    --nav-h: 64px;
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --nav-h: 72px;
+    }
+  }
+
+  /*
+   * Native anchor jumps (no JS / reduced motion) land below the fixed navbar.
+   * Sections deliberately do NOT also get scroll-margin: the two would add up.
+   * Lenis scrolls are computed in JS (SmoothScroll.tsx) with the same offset.
+   */
+  html {
+    scroll-padding-top: var(--nav-h);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream font-sans text-body text-charcoal antialiased;
+  }
+
+  :where(h1, h2, h3) {
+    @apply font-display text-balance;
+  }
+
+  ::selection {
+    background: rgb(154 96 55 / 0.25);
+  }
+
+  /* Visible keyboard focus everywhere: forest on light surfaces, cream on dark ones. */
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+  [data-surface="dark"] :focus-visible {
+    outline-color: var(--color-cream);
+  }
+  [data-surface="dark"] [data-surface="light"] :focus-visible {
+    outline-color: var(--color-forest);
+  }
+
+  /* Sections and <main> receive programmatic focus (tabindex=-1) after a scroll; no ring on containers. */
+  section[tabindex="-1"]:focus,
+  main[tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/*
+ * FloatIdle (spec §6.2): a compositor-only bob, so no JS frame loop runs for it.
+ * FloatIdle sets --float-a-desktop / --float-a-mobile / --float-r / --float-dur / --float-delay inline.
+ * Uses the individual `translate` / `rotate` properties, so it composes with a motion `transform`.
+ */
+@keyframes float-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 calc(var(--float-a) * -1);
+  }
+}
+
+@keyframes float-sway {
+  0%,
+  50%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  25% {
+    translate: 0 calc(var(--float-a) * -1);
+    rotate: var(--float-r);
+  }
+  75% {
+    translate: 0 calc(var(--float-a) * 0.5);
+    rotate: calc(var(--float-r) * -1);
+  }
+}
+
+@utility float-idle {
+  --float-a: var(--float-a-desktop, 6px);
+  animation: var(--float-name, float-bob) var(--float-dur, 6s) var(--ease-inout) var(--float-delay, 0s) infinite;
+
+  /* Same breakpoint as useMotionPrefs().isMobile: < lg or a coarse pointer. */
+  @media (max-width: 1023.98px), (pointer: coarse) {
+    --float-a: var(--float-a-mobile, 4px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Paper grain (spec §3.10): static 240px tile, ~5% visible. Combine with a surface colour: `bg-cream paper-grain`. */
+@utility paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.157 0 0 0 0 0.125 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  background-repeat: repeat;
+}
+
+/*
+ * Product photo placeholder hatch (spec §3.8). A hard-stop line pattern, not a visual gradient.
+ * Line colour = beige at 35%.
+ */
+@utility hatch-frame {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 14px,
+    rgb(220 199 165 / 0.35) 14px 15px
+  );
+}
+
+/*
+ * Scallop edge (spec §3.9): a row of semicircles cut with a mask, so the colour comes from a bg-* class.
+ * Tile 24×12 on mobile, 32×16 from md.
+ */
+@utility scallop-up {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Ccircle cx='16' cy='16' r='16'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Ccircle cx='16' cy='16' r='16'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: 24px 12px;
+  mask-size: 24px 12px;
+  -webkit-mask-position: left bottom;
+  mask-position: left bottom;
+  @media (min-width: 768px) {
+    -webkit-mask-size: 32px 16px;
+    mask-size: 32px 16px;
+  }
+}
+
+@utility scallop-down {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Ccircle cx='16' cy='0' r='16'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Ccircle cx='16' cy='0' r='16'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: 24px 12px;
+  mask-size: 24px 12px;
+  -webkit-mask-position: left top;
+  mask-position: left top;
+  @media (min-width: 768px) {
+    -webkit-mask-size: 32px 16px;
+    mask-size: 32px 16px;
+  }
+}
